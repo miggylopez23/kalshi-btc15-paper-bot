@@ -1,0 +1,16 @@
+{
+  "starting_bankroll": 100.0,
+  "cash": 102.8,
+  "daily_pnl": 2.8,
+  "day": "2026-11-29",
+  "history": [],
+  "position": null,
+  "traded_tickers": [
+    "KXBTC15M-26NOV291245-45",
+    "KXBTC15M-26NOV291300-00",
+    "KXBTC15M-26NOV291315-15"
+  ],
+  "realized_pnl": 2.8,
+  "version": 3,
+  "bankroll": 102.8
+}

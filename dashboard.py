@@ -101,6 +101,34 @@ if STATE.exists():
         st.error(f"State file read error: {error}")
 else:
     st.error("paper_state.json IS MISSING from the dashboard folder.")
+
+st.write("Files actually deployed:")
+st.write(sorted(p.name for p in ROOT.iterdir()))
+
+try:
+    deployed_commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True
+    ).stdout.strip()
+    st.write("Deployed Git commit:", deployed_commit)
+except Exception as error:
+    st.write("Commit check error:", str(error))
+
+st.write("Files actually deployed:")
+st.write(sorted(p.name for p in ROOT.iterdir()))
+
+try:
+    deployed_commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True
+    ).stdout.strip()
+    st.write("Deployed Git commit:", deployed_commit)
+except Exception as error:
+    st.write("Commit check error:", str(error))
 running = is_running()
 pos = s.get("position")
 cash = float(s.get("cash", s.get("bankroll", 100)))

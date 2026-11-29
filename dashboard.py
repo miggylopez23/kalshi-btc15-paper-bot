@@ -85,6 +85,22 @@ def load_trades():
 
 
 s = read_state()
+st.subheader("State File Diagnostic")
+st.write("Dashboard folder:", str(ROOT))
+st.write("State file path:", str(STATE))
+st.write("State file exists:", STATE.exists())
+
+if STATE.exists():
+    try:
+        diagnostic_state = json.loads(STATE.read_text())
+        st.write("Cash stored in file:", diagnostic_state.get("cash"))
+        st.write("Starting bankroll:", diagnostic_state.get("starting_bankroll"))
+        st.write("Realized P/L:", diagnostic_state.get("realized_pnl"))
+        st.write("Open position:", diagnostic_state.get("position"))
+    except Exception as error:
+        st.error(f"State file read error: {error}")
+else:
+    st.error("paper_state.json IS MISSING from the dashboard folder.")
 running = is_running()
 pos = s.get("position")
 cash = float(s.get("cash", s.get("bankroll", 100)))
@@ -164,7 +180,6 @@ if pos:
         f"Ticker: {pos.get('ticker', '')} · heuristic score "
         f"{pos.get('confidence_heuristic', 'n/a')} (not a probability)"
     )
-
 trades = load_trades()
 st.subheader("Performance tracker")
 if trades:

@@ -1,0 +1,33 @@
+{
+  "starting_bankroll": 100.0,
+  "cash": 97.8,
+  "daily_pnl": -0.16,
+  "day": "2026-11-29",
+  "history": [],
+  "position": {
+    "ticker": "KXBTC15M-26NOV291315-15",
+    "side": "yes",
+    "price": 0.39,
+    "contracts": 5,
+    "cost": 1.95,
+    "fee": 0.09,
+    "confidence_heuristic": 0.857,
+    "momentum_45": 0.15,
+    "momentum_90": 0.04,
+    "momentum_180": 0.14,
+    "entry_spread": 0.01,
+    "alignment_score": 0.857,
+    "fee_fraction": 0.05128,
+    "entry_utc": "2026-11-29T18:06:44.756986+00:00",
+    "entry_seconds_left": 495.2,
+    "entry_timing_bucket": "Minutes 3\u20137"
+  },
+  "traded_tickers": [
+    "KXBTC15M-26NOV291245-45",
+    "KXBTC15M-26NOV291300-00",
+    "KXBTC15M-26NOV291315-15"
+  ],
+  "realized_pnl": -0.16,
+  "version": 3,
+  "bankroll": 97.8
+}

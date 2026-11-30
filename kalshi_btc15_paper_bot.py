@@ -473,29 +473,8 @@ def main() -> None:
                         )
 
             time.sleep(POLL_SECONDS)
-
         except KeyboardInterrupt:
             STOP_REQUESTED = True
-
-        except requests.HTTPError as error:
-            status = error.response.status_code if error.response is not None else None
-
-            if status == 429:
-                delay = 30
-                if error.response is not None:
-                    try:
-                        delay = max(
-                            30,
-                            int(float(error.response.headers.get("Retry-After", 30)))
-                        )
-                    except (ValueError, TypeError):
-                        pass
-
-                print(f"Kalshi rate limit (429); pausing {delay}s.", flush=True)
-                time.sleep(delay)
-            else:
-                print(f"API HTTP error: {error}; retrying in 10s.", flush=True)
-                time.sleep(10)
 
         except requests.RequestException as error:
             print(f"API/network error: {error}; retrying in 10s.", flush=True)
@@ -505,22 +484,6 @@ def main() -> None:
             print(f"Data/state error: {error}; retrying in 10s.", flush=True)
             time.sleep(10)
 
-        
-        print(
-            f"Kalshi rate limit (429); pausing {delay}s.",
-            flush=True
-        )
-        time.sleep(delay)
-    else:
-        print(f"API HTTP error: {error}; retrying in 10s.", flush=True)
-        time.sleep(10)
-
-except requests.RequestException as error:
-    print(f"API/network error: {error}; retrying in 10s.", flush=True)
-    time.sleep(10)
-        except (KeyError, ValueError, TypeError, RuntimeError, OSError) as error:
-            print(f"Data/state error: {error}; retrying in 10s.", flush=True)
-            time.sleep(10)
 
     save_state(state)
     print("Stop requested; paper state saved. No orders were submitted.", flush=True)

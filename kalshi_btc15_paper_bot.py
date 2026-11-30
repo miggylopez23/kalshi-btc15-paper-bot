@@ -476,19 +476,36 @@ def main() -> None:
 
         except KeyboardInterrupt:
             STOP_REQUESTED = True
+
         except requests.HTTPError as error:
-    status = error.response.status_code if error.response is not None else None
+            status = error.response.status_code if error.response is not None else None
 
-    if status == 429:
-        delay = 30
-        if error.response is not None:
-            try:
-                delay = max(30, int(float(
-                    error.response.headers.get("Retry-After", 30)
-                )))
-            except (ValueError, TypeError):
-                pass
+            if status == 429:
+                delay = 30
+                if error.response is not None:
+                    try:
+                        delay = max(
+                            30,
+                            int(float(error.response.headers.get("Retry-After", 30)))
+                        )
+                    except (ValueError, TypeError):
+                        pass
 
+                print(f"Kalshi rate limit (429); pausing {delay}s.", flush=True)
+                time.sleep(delay)
+            else:
+                print(f"API HTTP error: {error}; retrying in 10s.", flush=True)
+                time.sleep(10)
+
+        except requests.RequestException as error:
+            print(f"API/network error: {error}; retrying in 10s.", flush=True)
+            time.sleep(10)
+
+        except (KeyError, ValueError, TypeError, RuntimeError, OSError) as error:
+            print(f"Data/state error: {error}; retrying in 10s.", flush=True)
+            time.sleep(10)
+
+        
         print(
             f"Kalshi rate limit (429); pausing {delay}s.",
             flush=True

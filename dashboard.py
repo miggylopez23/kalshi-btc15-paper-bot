@@ -34,14 +34,26 @@ def read_state():
 def is_running():
     if not PIDFILE.exists():
         return False
+
     try:
         pid = int(PIDFILE.read_text().strip())
-        os.kill(pid, 0)
+
+        # Check whether this PID is actually our BTC paper bot
+        cmdline = Path(f"/proc/{pid}/cmdline")
+        if not cmdline.exists():
+            PIDFILE.unlink(missing_ok=True)
+            return False
+
+        command = cmdline.read_bytes().decode(errors="replace")
+
+        if str(BOT) not in command or "kalshi_btc15_paper_bot.py" not in command:
+            PIDFILE.unlink(missing_ok=True)
+            return False
+
         return True
-    except ProcessLookupError:
+
+    except (ValueError, ProcessLookupError, PermissionError, OSError):
         PIDFILE.unlink(missing_ok=True)
-        return False
-    except (ValueError, PermissionError, OSError):
         return False
 
 
